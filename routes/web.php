@@ -45,7 +45,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('categories', CategorieController::class);
         Route::resource('competencies', CompetenceController::class);
 
-        // Content Management
+        // Content Management  
         Route::get('/content', function () {
             return view('admin.pages.content');
         })->name('content.index');

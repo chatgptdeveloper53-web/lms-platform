@@ -1,39 +1,56 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Gestion des catégories')
+@section('title', 'Catégories')
 
 @section('content')
 @include('admin.components.page-header', [
-  'title' => 'Gestion des catégories',
-  'subtitle' => 'Organisez vos cours par catégories hiérarchiques',
-  'action' => '<a href="javascript:void(0)" class="btn btn-primary">Ajouter une catégorie</a>'
+  'title' => 'Catégories',
+  'action' => '<a href="' . route('admin.categories.create') . '" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Nouvelle</a>'
 ])
 
-<div class="row">
+@if($message = Session::get('success'))
+  <div class="alert alert-success alert-dismissible fade show mx-3 mt-3"><strong>✓</strong> {{ $message }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+@endif
+
+@if($message = Session::get('error'))
+  <div class="alert alert-danger alert-dismissible fade show mx-3 mt-3"><strong>✕</strong> {{ $message }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+@endif
+
+<div class="row mx-3 mt-3">
   <div class="col-lg-12">
-    <div class="card">
-      <div class="card-header">
-        <h5>Catégories disponibles</h5>
-      </div>
-      <div class="card-body">
-        <table class="table table-hover">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <table class="table table-hover align-middle">
           <thead class="table-light">
             <tr>
-              <th>Nom de la catégorie</th>
-              <th>Description</th>
-              <th>Parent</th>
-              <th>Nombres de cours</th>
-              <th>Actions</th>
+              <th>Nom</th>
+              <th style="width:30%">Description</th>
+              <th>Sous-cat</th>
+              <th>Cours</th>
+              <th style="width:100px">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td colspan="5">
-                <p class="text-muted">Aucune catégorie trouvée</p>
-              </td>
-            </tr>
+            @forelse($categories as $cat)
+              <tr>
+                <td><strong>{{ $cat->nom }}</strong></td>
+                <td><small class="text-muted">{{ Str::limit($cat->description, 50) }}</small></td>
+                <td><span class="badge bg-info">{{ $cat->sousCategories->count() }}</span></td>
+                <td><span class="badge bg-secondary">{{ $cat->cours->count() }}</span></td>
+                <td>
+                  <a href="{{ route('admin.categories.edit', $cat) }}" class="btn btn-sm btn-outline-primary" title="Éditer"><i class="bi bi-pencil"></i></a>
+                  <form action="{{ route('admin.categories.destroy', $cat) }}" method="POST" style="display:inline;">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Êtes-vous sûr ?')" title="Supprimer"><i class="bi bi-trash"></i></button>
+                  </form>
+                </td>
+              </tr>
+            @empty
+              <tr><td colspan="5" class="text-center text-muted py-4">Aucune catégorie disponible</td></tr>
+            @endforelse
           </tbody>
         </table>
+        <div class="mt-3">{{ $categories->links() }}</div>
       </div>
     </div>
   </div>

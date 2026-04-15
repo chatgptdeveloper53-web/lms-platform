@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\InstructeurController;
 use App\Http\Controllers\Admin\EtudiantController;
+use App\Http\Controllers\Admin\CategorieController;
+use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,7 +30,9 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         })->name('dashboard');
 
         // User Management
-        Route::get('/users',       [UserController::class,       'index'])->name('users.index');
+        Route::resource('users', UserController::class);
+        Route::post('/users/{user}/ban', [UserController::class, 'ban'])->name('users.ban');
+        Route::post('/users/{user}/unban', [UserController::class, 'unban'])->name('users.unban');
         Route::get('/instructors', [InstructeurController::class, 'index'])->name('instructors.index');
         Route::get('/students',    [EtudiantController::class,    'index'])->name('students.index');
 
@@ -37,13 +41,9 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
             return view('admin.pages.courses');
         })->name('courses.index');
 
-        Route::get('/categories', function () {
-            return view('admin.pages.categories');
-        })->name('categories.index');
-
-        Route::get('/competencies', function () {
-            return view('admin.pages.competencies');
-        })->name('competencies.index');
+        // Categories & Competencies CRUD
+        Route::resource('categories', CategorieController::class);
+        Route::resource('competencies', CompetenceController::class);
 
         // Content Management
         Route::get('/content', function () {

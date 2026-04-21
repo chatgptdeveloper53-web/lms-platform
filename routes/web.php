@@ -38,6 +38,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
         // Dashboard
+
+        
         Route::get('/dashboard', function () {
             return view('admin.pages.dashboard');
         })->name('dashboard');

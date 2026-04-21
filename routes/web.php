@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\EtudiantController;
 use App\Http\Controllers\Admin\CategorieController;
 use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,6 +14,13 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    // Redirect student to survey if not completed
+    if ($user->role->value === 'etudiant' && $user->etudiant && !$user->etudiant->survey_completed) {
+        return redirect()->route('survey.initial');
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -20,6 +28,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/survey/initial', [SurveyController::class, 'initialSurvey'])->name('survey.initial');
+    Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
@@ -45,7 +58,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('categories', CategorieController::class);
         Route::resource('competencies', CompetenceController::class);
 
-        // Content Management  
+        // Content Management
         Route::get('/content', function () {
             return view('admin.pages.content');
         })->name('content.index');

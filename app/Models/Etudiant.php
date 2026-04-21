@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Etudiant extends Model
 {
-    protected $fillable = ['user_id', 'progression_globale'];
+    protected $fillable = ['user_id', 'progression_globale', 'survey_completed'];
 
     protected $casts = [
         'progression_globale' => 'float',

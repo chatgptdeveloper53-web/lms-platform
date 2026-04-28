@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Enums\Role;
+use App\Models\ReponseSondageEtudiant;
 
 class SurveyController extends Controller
 {
@@ -36,11 +37,14 @@ class SurveyController extends Controller
             'feedback' => 'nullable|string|max:500',
         ]);
 
+        // Store survey responses in database
+        ReponseSondageEtudiant::updateOrCreate(
+            ['etudiant_id' => $user->etudiant->id],
+            $validated
+        );
+
         // Mark survey as completed
         $user->etudiant->update(['survey_completed' => true]);
-
-        // Store survey responses (you can expand this to save to a table)
-        session(['survey_completed' => true, 'learning_style' => $validated['learning_style']]);
 
         return redirect('/dashboard')->with('success', 'Merci pour vos réponses!');
     }

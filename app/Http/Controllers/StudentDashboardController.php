@@ -26,7 +26,7 @@ class StudentDashboardController extends Controller
             ->paginate(6);
 
         // Cours recommandés
-        $coursRecommandes = Cours::where('statut', 'publié')
+        $coursRecommandes = Cours::where('statut', 'publie')
             ->whereNotIn('id', $etudiant->cours->pluck('id')->toArray())
             ->with('enseignant.user', 'categories')
             ->limit(6)

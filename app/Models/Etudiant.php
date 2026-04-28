@@ -42,4 +42,9 @@ class Etudiant extends Model
     {
         return $this->hasMany(TentativeSondage::class);
     }
+
+    public function reponseSondage(): HasOne
+    {
+        return $this->hasOne(ReponseSondageEtudiant::class);
+    }
 }

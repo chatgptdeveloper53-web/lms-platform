@@ -87,7 +87,12 @@
         <!-- Cours Recommandés -->
         @if($coursRecommandes->count() > 0)
             <div>
-                <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">✨ Cours Recommandés</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="font-size: 24px; font-weight: 700; margin: 0;">✨ Cours Recommandés</h2>
+                    <a href="{{ route('courses.browse') }}" style="background: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px;">
+                        Voir tous les cours →
+                    </a>
+                </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
                     @foreach($coursRecommandes as $cours)
@@ -115,9 +120,14 @@
                                     {{ Str::limit($cours->description, 80) }}
                                 </p>
 
-                                <button onclick="enrollCourse({{ $cours->id }})" style="display: block; width: 100%; margin-top: 15px; background: #27ae60; color: white; padding: 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500;">
-                                    S'inscrire
-                                </button>
+                                <form method="POST" action="{{ route('courses.enroll', $cours->id) }}" style="margin-top: 15px;">
+                                    @csrf
+                                    <button type="submit" style="display: block; width: 100%; background: #27ae60; color: white; padding: 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; transition: background 0.3s;"
+                                            onmouseover="this.style.background='#229954';"
+                                            onmouseout="this.style.background='#27ae60';">
+                                        S'inscrire
+                                    </button>
+                                </form>
                             </div>
                         </div>
                     @endforeach
@@ -127,12 +137,6 @@
     </div>
 </div>
 
-<script>
-function enrollCourse(courseId) {
-    alert('Inscription au cours ' + courseId + ' (À implémenter)');
-    // TODO: Implement course enrollment
-}
-</script>
 
 <style>
     a { color: inherit; }

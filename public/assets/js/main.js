@@ -125,14 +125,15 @@
 
     /*--
         parallax
-    -----------------------------------*/   
-    var scene = document.querySelectorAll('.scene');
-
-    scene.forEach(el=>{
-        var parallaxInstance = new Parallax(el, {
-            pointerEvents: true,
+    -----------------------------------*/
+    if (typeof Parallax !== 'undefined') {
+        var scene = document.querySelectorAll('.scene');
+        scene.forEach(el=>{
+            var parallaxInstance = new Parallax(el, {
+                pointerEvents: true,
+            });
         });
-    })
+    }
  
 
     /*--
@@ -772,9 +773,11 @@
     /*--
         Light Box
     -----------------------------------*/
-    var lightboxVideo = GLightbox({
-        selector: '.glightbox',
-    });
+    if (typeof GLightbox !== 'undefined') {
+        var lightboxVideo = GLightbox({
+            selector: '.glightbox',
+        });
+    }
 
 
     /*--
@@ -838,26 +841,32 @@
         Nice Select
     -----------------------------------*/
     // $('.select').niceSelect();
-    $(".edumall-nice-select").EdumallNiceSelect()
+    if ($(".edumall-nice-select").length && typeof $.fn.EdumallNiceSelect === 'function') {
+        $(".edumall-nice-select").EdumallNiceSelect();
+    }
     
     
     /*--
         Datepicker
     -----------------------------------*/
-    $(".filter_start_date").flatpickr({
-        altInput: true,
-        altFormat: "F j, Y",
-        disableMobile: true,
-    });
+    if (typeof flatpickr === 'function' && $(".filter_start_date").length) {
+        $(".filter_start_date").flatpickr({
+            altInput: true,
+            altFormat: "F j, Y",
+            disableMobile: true,
+        });
+    }
 
-    
+
     /*--
         Sticky
     -----------------------------------*/
-    $(".sidebar-sticky").stick_in_parent({
-        offset_top: 130,
-        parent: ".sticky-parent", // note: we must now manually provide the parent
-    });
+    if ($(".sidebar-sticky").length && typeof $.fn.stick_in_parent === 'function') {
+        $(".sidebar-sticky").stick_in_parent({
+            offset_top: 130,
+            parent: ".sticky-parent",
+        });
+    }
     
 
     /*--

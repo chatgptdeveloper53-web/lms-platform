@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\CourseController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,6 +45,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/survey/initial', [SurveyController::class, 'initialSurvey'])->name('survey.initial');
     Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
     Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+
+    // Courses
+    Route::get('/courses/browse', [CourseController::class, 'browse'])->name('courses.browse');
+    Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+    Route::post('/courses/{course}/enroll', [CourseController::class, 'enroll'])->name('courses.enroll');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {

@@ -17,18 +17,30 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create default admin account
-        User::create([
-            'nom' => 'Administrator',
-            'email' => 'admin@eduréussite.com',
-            'password' => bcrypt('admin@2026'),
-            'role' => Role::Administrateur->value,
-            'date_inscription' => now(),
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@eduréussite.com'],
+            [
+                'nom' => 'Administrator',
+                'password' => bcrypt('admin@2026'),
+                'role' => Role::Administrateur,
+                'active' => true,
+                'date_inscription' => now(),
+            ]
+        );
 
-        // Create test user
-        User::factory()->create([
-            'nom' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Create test student user
+        $student = User::updateOrCreate(
+            ['email' => 'etudiant@example.com'],
+            [
+                'nom' => 'Mouheb Abderrahim',
+                'password' => bcrypt('password'),
+                'role' => Role::Etudiant,
+                'active' => true,
+                'date_inscription' => now(),
+            ]
+        );
+
+        // Call course seeder
+        $this->call(CourseSeeder::class);
     }
 }

@@ -110,9 +110,9 @@
                                     {{ $cours->enseignant->user->nom ?? 'Instructeur' }}
                                 </p>
 
-                                @if($cours->categories->first())
+                                @if($cours->categorie)
                                     <span style="display: inline-block; background: #ecf0f1; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #666; margin-bottom: 15px;">
-                                        {{ $cours->categories->first()->nom }}
+                                        {{ $cours->categorie->nom }}
                                     </span>
                                 @endif
 

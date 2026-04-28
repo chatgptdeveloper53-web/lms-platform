@@ -21,14 +21,14 @@ class StudentDashboardController extends Controller
 
         // Mes cours (enrolled)
         $mesCours = $etudiant->cours()
-            ->with('enseignant.user', 'sections.contenus', 'categories')
+            ->with('enseignant.user', 'sections.contenus', 'categorie')
             ->orderBy('cours_etudiant.date_inscription', 'desc')
             ->paginate(6);
 
         // Cours recommandés
         $coursRecommandes = Cours::where('statut', 'publie')
             ->whereNotIn('id', $etudiant->cours->pluck('id')->toArray())
-            ->with('enseignant.user', 'categories')
+            ->with('enseignant.user', 'categorie')
             ->limit(6)
             ->get();
 

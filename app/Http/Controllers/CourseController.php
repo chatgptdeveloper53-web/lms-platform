@@ -28,7 +28,7 @@ class CourseController extends Controller
         // Start query for available courses
         $query = Cours::where('statut', 'publie')
             ->whereNotIn('id', $enrolledCourseIds)
-            ->with('enseignant.user', 'categories', 'sections');
+            ->with('enseignant.user', 'categorie', 'sections');
 
         // Filter by category if provided
         if ($request->filled('categorie_id')) {
@@ -191,7 +191,7 @@ class CourseController extends Controller
     public function show($courseId)
     {
         $user = auth()->user();
-        $cours = Cours::with('enseignant.user', 'sections.contenus', 'categories')->findOrFail($courseId);
+        $cours = Cours::with('enseignant.user', 'sections.contenus', 'categorie')->findOrFail($courseId);
 
         // Check if user is enrolled
         $isEnrolled = false;

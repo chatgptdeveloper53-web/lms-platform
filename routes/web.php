@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CategorieController;
 use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SurveyController;
+use App\Http\Controllers\StudentDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,11 +17,20 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     $user = auth()->user();
 
-    // Redirect student to survey if not completed
-    if ($user->role->value === 'etudiant' && $user->etudiant && !$user->etudiant->survey_completed) {
-        return redirect()->route('survey.initial');
+    // Students
+    if ($user->role->value === 'etudiant') {
+        if ($user->etudiant && !$user->etudiant->survey_completed) {
+            return redirect()->route('survey.initial');
+        }
+        return redirect()->route('student.dashboard');
     }
 
+    // Admins
+    if ($user->role->value === 'administrateur') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    // Instructors
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -33,13 +43,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/survey/initial', [SurveyController::class, 'initialSurvey'])->name('survey.initial');
     Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
+    Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
         // Dashboard
-
-        
         Route::get('/dashboard', function () {
             return view('admin.pages.dashboard');
         })->name('dashboard');

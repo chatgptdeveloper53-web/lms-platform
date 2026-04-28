@@ -247,6 +247,11 @@
         background-color: #f8f9fa;
     }
 
+    body.dashboard-nav-fixed {
+        margin: 0;
+        padding: 0;
+    }
+
     body.dashboard-nav-fixed .dashboard-nav {
         position: fixed;
         left: 0;
@@ -254,10 +259,13 @@
         width: 280px;
         height: 100vh;
         z-index: 1000;
+        margin: 0;
+        padding: 0;
     }
 
     body.dashboard-nav-fixed .dashboard-main-wrapper {
         margin-left: 280px;
+        padding: 0;
     }
 
     /* Dashboard Navigation */
@@ -265,12 +273,16 @@
         background: #fff;
         box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         overflow-y: auto;
+        margin: 0;
+        padding: 0;
     }
 
     .dashboard-nav__wrapper {
         display: flex;
         flex-direction: column;
         height: 100%;
+        margin: 0;
+        padding: 0;
     }
 
     .dashboard-nav__header {
@@ -368,6 +380,7 @@
         border-bottom: 1px solid #ecf0f1;
         padding: 20px 0;
         box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        margin: 0;
     }
 
     .dashboard-header__wrap {
@@ -442,6 +455,7 @@
     /* Dashboard Content */
     .dashboard-content {
         padding: 40px 0;
+        margin: 0;
     }
 
     .dashboard-title {

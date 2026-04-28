@@ -1,384 +1,380 @@
 @extends('layouts.guest')
 
-@section('title', 'Student Dashboard')
+@section('title', 'Tableau de Bord Étudiant')
 
 @section('content')
-<div class="dashboard-wrapper">
-    <div class="container-fluid">
-        <div class="row gy-0">
+<!-- Dashboard Nav Start -->
+<div class="dashboard-nav offcanvas offcanvas-start" id="offcanvasDashboard">
 
-            <!-- Dashboard Nav Start -->
-            <div class="col-xl-3 col-lg-4 gy-0">
-                <nav class="edumall-nav">
-                    <!-- Dashboard Nav Header Start -->
-                    <div class="dashboard-nav-header">
-                        <button type="button" class="close-btn d-xl-none" data-bs-dismiss="offcanvas">
-                            <i class="fas fa-times"></i>
-                        </button>
-                        <h3 class="dashboard-nav-header__title">Mon Tableau de Bord</h3>
-                    </div>
-                    <!-- Dashboard Nav Header End -->
+    <!-- Dashboard Nav Wrapper Start -->
+    <div class="dashboard-nav__wrapper">
+        <!-- Dashboard Nav Header Start -->
+        <div class="offcanvas-header dashboard-nav__header dashboard-nav-header">
 
-                    <!-- Dashboard Nav List Start -->
-                    <div class="dashboard-nav-list">
-                        <a href="{{ route('student.dashboard') }}" class="dashboard-nav-list__item active">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Tableau de Bord</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-user"></i>
-                            <span>Mon Profil</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-book-open"></i>
-                            <span>Mes Cours</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-heart"></i>
-                            <span>Liste de Souhaits</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-star"></i>
-                            <span>Mes Avis</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-tasks"></i>
-                            <span>Quiz en Cours</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-shopping-cart"></i>
-                            <span>Historique d'Achat</span>
-                        </a>
-                        <a href="#" class="dashboard-nav-list__item">
-                            <i class="fas fa-cog"></i>
-                            <span>Paramètres</span>
-                        </a>
-                        <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
-                            @csrf
-                            <button type="submit" class="dashboard-nav-list__item" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">
-                                <i class="fas fa-sign-out-alt"></i>
-                                <span>Se Déconnecter</span>
-                            </button>
-                        </form>
-                    </div>
-                    <!-- Dashboard Nav List End -->
-                </nav>
+            <div class="dashboard-nav__toggle d-xl-none">
+                <button class="toggle-close" data-bs-dismiss="offcanvas"><i class="fas fa-times"></i></button>
             </div>
-            <!-- Dashboard Nav End -->
 
-            <!-- Dashboard Content Wrapper Start -->
-            <div class="col-xl-9 col-lg-8 gy-0">
-
-                <!-- Dashboard Header Start -->
-                <div class="dashboard-header">
-                    <div class="dashboard-header-wrapper">
-                        <!-- Dashboard Header Toggle Start -->
-                        <div class="dashboard-header__toggle-menu d-xl-none">
-                            <button class="toggle-btn" data-bs-toggle="offcanvas" data-bs-target="#dashboardNav">
-                                <svg width="20px" height="18px" viewBox="0 0 20 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                    <path d="M18.7179688,2.60581293 L1.28207031,2.60581293 C0.573828125,2.60581293 0,2.02491559 0,1.30798783 C0,0.591060076 0.573828125,0.0101231939 1.28207031,0.0101231939 L18.7179688,0.0101231939 C19.4261719,0.0101231939 20,0.591020532 20,1.30798783 C20,2.02495513 19.4261719,2.60581293 18.7179688,2.60581293 Z"></path>
-                                    <path d="M11.5384766,10.5957293 L1.28207031,10.5957293 C0.573828125,10.5957293 2.91322522e-13,10.0147924 2.91322522e-13,9.29786464 C2.91322522e-13,8.58093688 0.573828125,8 1.28207031,8 L11.5384766,8 C12.2466797,8 12.8205469,8.58089734 12.8205469,9.29786464 C12.8205469,10.0148319 12.2466797,10.5957293 11.5384766,10.5957293 Z"></path>
-                                    <path d="M18.7179688,17.6 L1.28207031,17.6 C0.573828125,17.6 0,17.0628683 0,16.4 C0,15.7371317 0.573828125,15.2 1.28207031,15.2 L18.7179688,15.2 C19.4261719,15.2 20,15.7370952 20,16.4 C20,17.0628683 19.4261719,17.6 18.7179688,17.6 Z"></path>
-                                </svg>
-                            </button>
-                        </div>
-                        <!-- Dashboard Header Toggle End -->
-
-                        <!-- Dashboard Header User Info Start -->
-                        <div class="dashboard-header__user-info">
-                            <div class="dashboard-header__user-avatar">
-                                <img src="{{ asset('assets/images/avatar/avatar-02.jpg') }}" alt="Avatar" width="80" height="80">
-                            </div>
-                            <div class="dashboard-header__user-content">
-                                <h4 class="dashboard-header__user-name"><span class="welcome-text">Bienvenue,</span> {{ auth()->user()->nom }}</h4>
-                                <div class="dashboard-header__user-rating">
-                                    <div class="progress" style="height: 6px; background: #ecf0f1;">
-                                        <div class="progress-bar" role="progressbar" style="width: {{ $stats['progression_moyenne'] }}%;"></div>
-                                    </div>
-                                    <p style="margin-top: 5px; font-size: 13px; color: #666;">{{ number_format($stats['progression_moyenne'], 2) }}% progression <span>({{ $stats['total_cours'] }} cours)</span></p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Dashboard Header User Info End -->
-
-                        <!-- Dashboard Header Action Start -->
-                        <div class="dashboard-header__action">
-                            <a class="btn btn-primary" href="{{ route('courses.browse') }}">
-                                <i class="edumi edumi-content-writing"></i> <span>Découvrir des Cours</span>
-                            </a>
-                        </div>
-                        <!-- Dashboard Header Action End -->
-                    </div>
-                </div>
-                <!-- Dashboard Header End -->
-
-                <!-- Dashboard Content Start -->
-                <div class="dashboard-content" style="padding: 40px 30px;">
-
-                    <h4 class="dashboard-title" style="font-size: 24px; font-weight: 700; margin-bottom: 30px;">Mon Tableau de Bord</h4>
-
-                    <!-- Dashboard Info Cards Start -->
-                    <div class="dashboard-info" style="margin-bottom: 50px;">
-                        <div class="row gy-4">
-                            <!-- Card 1: Cours Inscrits -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-open-book"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ $stats['total_cours'] }}</div>
-                                        <div style="color: #999; font-size: 14px;">Cours Inscrits</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 2: En Cours -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-streaming"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ $stats['cours_en_cours'] }}</div>
-                                        <div style="color: #999; font-size: 14px;">En Cours</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 3: Complétés -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-correct"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ $stats['cours_termines'] }}</div>
-                                        <div style="color: #999; font-size: 14px;">Complétés</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 4: Progression -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-group"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ $stats['progression_moyenne'] }}%</div>
-                                        <div style="color: #999; font-size: 14px;">Progression Moyenne</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 5: Heures -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-user-support"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ $stats['total_heures'] }}h</div>
-                                        <div style="color: #999; font-size: 14px;">Heures Estimées</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 6: Mes Cours Count -->
-                            <div class="col-md-4 col-sm-6">
-                                <div class="dashboard-info__card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 20px;">
-                                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
-                                        <i class="edumi edumi-coin"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-size: 28px; font-weight: 700; color: #333;">{{ count($mesCours) }}</div>
-                                        <div style="color: #999; font-size: 14px;">Mes Cours</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Dashboard Info Cards End -->
-
-                    <!-- My Courses Section Start -->
-                    @if($mesCours->count() > 0)
-                        <div style="margin-top: 50px;">
-                            <h4 class="dashboard-title" style="font-size: 20px; font-weight: 700; margin-bottom: 25px;">📚 Mes Cours</h4>
-                            <div class="row gy-6">
-                                @foreach($mesCours as $cours)
-                                    <div class="col-lg-6 col-md-12">
-                                        <div class="edumall-course edumall-course--style-01" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                                            <div class="edumall-course__thumbnail" style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
-                                                📖
-                                            </div>
-                                            <div class="edumall-course__content" style="padding: 20px;">
-                                                <h4 class="edumall-course__title" style="font-size: 16px; font-weight: 700; margin: 0 0 10px 0;"><a href="#" style="color: #333; text-decoration: none;">{{ $cours->titre }}</a></h4>
-                                                <p class="edumall-course__instructor" style="font-size: 13px; color: #999; margin: 0 0 15px 0;">{{ $cours->enseignant->user->nom ?? 'Instructeur' }}</p>
-
-                                                <!-- Progress Bar -->
-                                                <div style="margin: 15px 0;">
-                                                    <div class="progress" style="height: 8px; background: #ecf0f1;">
-                                                        <div class="progress-bar" role="progressbar" style="width: {{ $cours->pivot->progression ?? 0 }}%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" aria-valuenow="{{ $cours->pivot->progression ?? 0 }}" aria-valuemin="0" aria-valuemax="100"></div>
-                                                    </div>
-                                                    <small style="color: #999; font-size: 12px;">{{ round($cours->pivot->progression ?? 0) }}% complété</small>
-                                                </div>
-
-                                                <div class="edumall-course__footer" style="margin-top: 15px;">
-                                                    <a href="#" class="btn btn-sm btn-primary" style="width: 100%; display: block; text-align: center; padding: 10px; background: #3498db; color: white; text-decoration: none; border-radius: 6px; border: none;">Continuer</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            @if($mesCours->hasPages())
-                                <div style="margin-top: 30px; display: flex; justify-content: center;">
-                                    {{ $mesCours->links() }}
-                                </div>
-                            @endif
-                        </div>
-                    @else
-                        <div style="margin-top: 40px; text-align: center; padding: 60px 40px; background: white; border-radius: 12px;">
-                            <p style="font-size: 16px; color: #666; margin-bottom: 20px;">Vous n'êtes inscrit à aucun cours. Découvrez nos cours recommandés!</p>
-                            <a href="{{ route('courses.browse') }}" class="btn btn-primary" style="padding: 12px 30px; background: #3498db; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Voir tous les cours</a>
-                        </div>
-                    @endif
-                    <!-- My Courses Section End -->
-
-                    <!-- Recommended Courses Section Start -->
-                    @if($coursRecommandes->count() > 0)
-                        <div style="margin-top: 60px;">
-                            <h4 class="dashboard-title" style="font-size: 20px; font-weight: 700; margin-bottom: 25px;">✨ Cours Recommandés</h4>
-                            <div class="row gy-6">
-                                @foreach($coursRecommandes->take(3) as $cours)
-                                    <div class="col-lg-6 col-md-12">
-                                        <div class="edumall-course edumall-course--style-01" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: relative;">
-                                            <div class="edumall-course__thumbnail" style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative;">
-                                                📚
-                                                <span class="edumall-course__badge" style="position: absolute; top: 10px; right: 10px; background: #27ae60; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">⭐ Recommandé</span>
-                                            </div>
-                                            <div class="edumall-course__content" style="padding: 20px;">
-                                                <h4 class="edumall-course__title" style="font-size: 16px; font-weight: 700; margin: 0 0 10px 0;"><a href="#" style="color: #333; text-decoration: none;">{{ $cours->titre }}</a></h4>
-                                                <p class="edumall-course__instructor" style="font-size: 13px; color: #999; margin: 0 0 15px 0;">{{ $cours->enseignant->user->nom ?? 'Instructeur' }}</p>
-
-                                                @if($cours->categorie)
-                                                    <p class="edumall-course__category" style="display: inline-block; background: #ecf0f1; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #666; margin: 0 0 10px 0;">{{ $cours->categorie->nom }}</p>
-                                                @endif
-
-                                                <p class="edumall-course__description" style="font-size: 13px; color: #666; margin: 0 0 15px 0;">
-                                                    {{ Str::limit($cours->description, 80) }}
-                                                </p>
-
-                                                <div class="edumall-course__footer" style="margin-top: 15px;">
-                                                    <form method="POST" action="{{ route('courses.enroll', $cours->id) }}" style="width: 100%; margin: 0;">
-                                                        @csrf
-                                                        <button type="submit" class="btn btn-sm btn-primary" style="width: 100%; display: block; padding: 10px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">S'inscrire</button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            <div style="text-align: center; margin-top: 30px;">
-                                <a href="{{ route('courses.browse') }}" class="btn btn-outline-primary" style="padding: 12px 30px; border: 2px solid #3498db; color: #3498db; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: 600;">Voir tous les cours →</a>
-                            </div>
-                        </div>
-                    @endif
-                    <!-- Recommended Courses Section End -->
-
-                </div>
-                <!-- Dashboard Content End -->
-
+            <div class="dashboard-nav__logo">
+                <a class="logo" href="{{ route('student.dashboard') }}">
+                    <img src="{{ asset('assets/images/dark-logo.png') }}" alt="Logo" width="148" height="62">
+                </a>
             </div>
-            <!-- Dashboard Content Wrapper End -->
 
         </div>
+        <!-- Dashboard Nav Header End -->
+
+        <!-- Dashboard Nav Content Start -->
+        <div class="offcanvas-body dashboard-nav__content navScroll">
+
+            <!-- Dashboard Nav Menu Start -->
+            <div class="dashboard-nav__menu">
+                <ul class="dashboard-nav__menu-list">
+                    <li>
+                        <a href="{{ route('student.dashboard') }}">
+                            <i class="edumi edumi-layers"></i>
+                            <span class="text">Tableau de Bord</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-follower"></i>
+                            <span class="text">Mon Profil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-open-book"></i>
+                            <span class="text">Mes Cours</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-heart"></i>
+                            <span class="text">Liste de Souhaits</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-star"></i>
+                            <span class="text">Mes Avis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-help"></i>
+                            <span class="text">Quiz en Cours</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-shopping-cart"></i>
+                            <span class="text">Historique d'Achat</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="dashboard-nav__menu-list">
+                    <li>
+                        <a href="#">
+                            <i class="edumi edumi-settings"></i>
+                            <span class="text">Paramètres</span>
+                        </a>
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                            @csrf
+                            <button type="submit" class="nav-item-btn">
+                                <i class="edumi edumi-sign-out"></i>
+                                <span class="text">Se Déconnecter</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+            <!-- Dashboard Nav Menu End -->
+
+        </div>
+        <!-- Dashboard Nav Content End -->
+
+        <div class="offcanvas-footer"></div>
     </div>
+    <!-- Dashboard Nav Wrapper End -->
+
 </div>
-<!-- Dashboard Wrapper End -->
+<!-- Dashboard Nav End -->
+
+<!-- Dashboard Main Wrapper Start -->
+<main class="dashboard-main-wrapper">
+
+    <!-- Dashboard Header Start -->
+    <div class="dashboard-header">
+        <div class="container">
+            <!-- Dashboard Header Wrapper Start -->
+            <div class="dashboard-header__wrap">
+
+                <div class="dashboard-header__toggle-menu d-xl-none">
+                    <button class="toggle-btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDashboard">
+                        <svg width="20px" height="18px" viewBox="0 0 20 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                            <path d="M18.7179688,2.60581293 L1.28207031,2.60581293 C0.573828125,2.60581293 0,2.02491559 0,1.30798783 C0,0.591060076 0.573828125,0.0101231939 1.28207031,0.0101231939 L18.7179688,0.0101231939 C19.4261719,0.0101231939 20,0.591020532 20,1.30798783 C20,2.02495513 19.4261719,2.60581293 18.7179688,2.60581293 Z"></path>
+                            <path d="M11.5384766,10.5957293 L1.28207031,10.5957293 C0.573828125,10.5957293 2.91322522e-13,10.0147924 2.91322522e-13,9.29786464 C2.91322522e-13,8.58093688 0.573828125,8 1.28207031,8 L11.5384766,8 C12.2466797,8 12.8205469,8.58089734 12.8205469,9.29786464 C12.8205469,10.0148319 12.2466797,10.5957293 11.5384766,10.5957293 Z"></path>
+                            <path d="M18.7179688,17.6 L1.28207031,17.6 C0.573828125,17.6 0,17.0628683 0,16.4 C0,15.7371317 0.573828125,15.2 1.28207031,15.2 L18.7179688,15.2 C19.4261719,15.2 20,15.7370952 20,16.4 C20,17.0628683 19.4261719,17.6 18.7179688,17.6 Z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="dashboard-header__user">
+                    <div class="dashboard-header__user-avatar">
+                        <img src="{{ asset('assets/images/avatar/avatar-02.jpg') }}" alt="Avatar" width="90" height="90">
+                    </div>
+                    <div class="dashboard-header__user-info">
+                        <h4 class="dashboard-header__user-name"><span class="welcome-text">Bienvenue,</span> {{ auth()->user()->nom }}</h4>
+                    </div>
+                </div>
+
+                <div class="dashboard-header__btn">
+                    <a class="btn btn-outline-primary" href="{{ route('courses.browse') }}"><i class="edumi edumi-content-writing"></i> <span class="text">Découvrir des Cours</span></a>
+                </div>
+
+                <div class="dashboard-header__toggle">
+                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                        @csrf
+                        <button class="btn btn-toggle" title="Se déconnecter"><i class="fas fa-sign-out-alt"></i></button>
+                    </form>
+                </div>
+
+            </div>
+            <!-- Dashboard Header Wrapper End -->
+        </div>
+    </div>
+    <!-- Dashboard Header End -->
+
+    <!-- Dashboard Content Start -->
+    <div class="dashboard-content">
+
+        <div class="container">
+            <h4 class="dashboard-title">Mon Tableau de Bord</h4>
+
+            <!-- Dashboard Info Start -->
+            <div class="dashboard-info">
+                <div class="row gy-2 gy-sm-6">
+                    <div class="col-md-4 col-sm-6">
+                        <!-- Dashboard Info Card Start -->
+                        <div class="dashboard-info__card">
+                            <a class="dashboard-info__card-box" href="#">
+                                <div class="dashboard-info__card-icon icon-color-01">
+                                    <i class="edumi edumi-open-book"></i>
+                                </div>
+                                <div class="dashboard-info__card-content">
+                                    <div class="dashboard-info__card-value">{{ $stats['total_cours'] }}</div>
+                                    <div class="dashboard-info__card-heading">Cours Inscrits</div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Dashboard Info Card End -->
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <!-- Dashboard Info Card Start -->
+                        <div class="dashboard-info__card">
+                            <a class="dashboard-info__card-box" href="#">
+                                <div class="dashboard-info__card-icon icon-color-02">
+                                    <i class="edumi edumi-streaming"></i>
+                                </div>
+                                <div class="dashboard-info__card-content">
+                                    <div class="dashboard-info__card-value">{{ $stats['cours_en_cours'] }}</div>
+                                    <div class="dashboard-info__card-heading">En Cours</div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Dashboard Info Card End -->
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <!-- Dashboard Info Card Start -->
+                        <div class="dashboard-info__card">
+                            <a class="dashboard-info__card-box" href="#">
+                                <div class="dashboard-info__card-icon icon-color-03">
+                                    <i class="edumi edumi-correct"></i>
+                                </div>
+                                <div class="dashboard-info__card-content">
+                                    <div class="dashboard-info__card-value">{{ $stats['cours_termines'] }}</div>
+                                    <div class="dashboard-info__card-heading">Complétés</div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Dashboard Info Card End -->
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Info End -->
+
+        </div>
+
+    </div>
+    <!-- Dashboard Content End -->
+
+</main>
+<!-- Dashboard Main Wrapper End -->
 
 <style>
-    /* Dashboard Wrapper */
-    .dashboard-wrapper {
-        background: #f8f9fa;
-        min-height: 100vh;
-    }
-
-    /* Dashboard Navigation Styles */
-    .edumall-nav {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 30px 0;
-        height: 100vh;
-        position: sticky;
-        top: 0;
-        overflow-y: auto;
-    }
-
-    .dashboard-nav-header {
-        padding: 0 25px 30px;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .dashboard-nav-header__title {
-        color: white;
-        font-size: 20px;
-        font-weight: 700;
-        margin: 0;
-    }
-
-    .close-btn {
-        display: none;
-        background: none;
-        border: none;
-        color: white;
-        font-size: 24px;
-        cursor: pointer;
-        margin-bottom: 15px;
-    }
-
-    .dashboard-nav-list {
-        padding: 0;
-        margin: 0;
-    }
-
-    .dashboard-nav-list__item {
+    /* Navigation Item Button */
+    .nav-item-btn {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 15px 25px;
+        padding: 15px 20px;
         color: rgba(255,255,255,0.8);
         text-decoration: none;
-        border-left: 4px solid transparent;
-        transition: all 0.3s;
-        font-size: 14px;
-        font-weight: 500;
+        border: none;
+        background: none;
+        cursor: pointer;
         width: 100%;
         text-align: left;
+        font-size: 14px;
+        transition: all 0.3s;
     }
 
-    .dashboard-nav-list__item:hover,
-    .dashboard-nav-list__item.active {
+    .nav-item-btn:hover {
         background: rgba(0,0,0,0.1);
-        border-left-color: white;
         color: white;
     }
 
-    .dashboard-nav-list__item i {
+    .nav-item-btn i {
         width: 18px;
         text-align: center;
     }
 
-    /* Dashboard Header */
-    .dashboard-header {
-        background: white;
-        padding: 30px;
-        border-bottom: 1px solid #ecf0f1;
+    /* Dashboard Page Body */
+    body.dashboard-page {
+        background-color: #f8f9fa;
     }
 
-    .dashboard-header-wrapper {
+    body.dashboard-nav-fixed .dashboard-nav {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+    }
+
+    body.dashboard-nav-fixed .dashboard-main-wrapper {
+        margin-left: 280px;
+    }
+
+    /* Dashboard Navigation */
+    .dashboard-nav {
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        overflow-y: auto;
+    }
+
+    .dashboard-nav__wrapper {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .dashboard-nav__header {
+        padding: 25px 20px;
+        border-bottom: 1px solid #ecf0f1;
+        background: #fff;
+    }
+
+    .dashboard-nav__logo {
         display: flex;
         align-items: center;
-        gap: 30px;
+        margin: 0;
+    }
+
+    .dashboard-nav__logo a {
+        text-decoration: none;
+    }
+
+    .dashboard-nav__toggle {
+        margin-bottom: 15px;
+    }
+
+    .toggle-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #666;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+    }
+
+    .dashboard-nav__content {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .dashboard-nav__menu {
+        padding: 20px 0;
+    }
+
+    .dashboard-nav__menu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px 0;
+    }
+
+    .dashboard-nav__menu-list:last-child {
+        margin-bottom: 0;
+        border-top: 1px solid #ecf0f1;
+        padding-top: 20px;
+    }
+
+    .dashboard-nav__menu-list li {
+        margin: 0;
+    }
+
+    .dashboard-nav__menu-list a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        color: #666;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .dashboard-nav__menu-list a:hover,
+    .dashboard-nav__menu-list a.active {
+        background: #f8f9fa;
+        color: #667eea;
+        padding-left: 24px;
+    }
+
+    .dashboard-nav__menu-list i {
+        width: 18px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    /* Dashboard Main Wrapper */
+    .dashboard-main-wrapper {
+        transition: margin-left 0.3s ease;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+        background: #fff;
+        border-bottom: 1px solid #ecf0f1;
+        padding: 20px 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .dashboard-header__wrap {
+        display: flex;
+        align-items: center;
         justify-content: space-between;
+        gap: 20px;
     }
 
     .dashboard-header__toggle-menu {
@@ -390,25 +386,28 @@
         background: none;
         border: none;
         cursor: pointer;
+        padding: 8px;
         display: flex;
         align-items: center;
-        padding: 0;
+        justify-content: center;
+        color: #666;
     }
 
     .toggle-btn svg {
-        fill: #333;
+        width: 20px;
+        height: auto;
     }
 
-    .dashboard-header__user-info {
-        flex: 1;
+    .dashboard-header__user {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 15px;
+        flex: 1;
     }
 
     .dashboard-header__user-avatar {
-        width: 80px;
-        height: 80px;
+        width: 90px;
+        height: 90px;
         flex-shrink: 0;
     }
 
@@ -419,14 +418,14 @@
         object-fit: cover;
     }
 
-    .dashboard-header__user-content {
+    .dashboard-header__user-info {
         flex: 1;
     }
 
     .dashboard-header__user-name {
         font-size: 18px;
         font-weight: 700;
-        margin: 0 0 10px 0;
+        margin: 0;
         color: #333;
     }
 
@@ -435,158 +434,193 @@
         font-weight: 500;
     }
 
-    .dashboard-header__action {
+    .dashboard-header__btn,
+    .dashboard-header__toggle {
         flex-shrink: 0;
-    }
-
-    .btn {
-        padding: 12px 24px;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.3s;
-        border: none;
-        cursor: pointer;
-    }
-
-    .btn-primary {
-        background: #3498db;
-        color: white;
-    }
-
-    .btn-primary:hover {
-        background: #2980b9;
-    }
-
-    .btn-outline-primary {
-        border: 2px solid #3498db;
-        color: #3498db;
-        background: transparent;
-    }
-
-    .btn-outline-primary:hover {
-        background: #f0f8ff;
     }
 
     /* Dashboard Content */
     .dashboard-content {
-        background: white;
-        min-height: calc(100vh - 150px);
+        padding: 40px 0;
     }
 
     .dashboard-title {
-        font-size: 24px;
+        font-size: 28px;
         font-weight: 700;
         margin: 0 0 30px 0;
         color: #333;
     }
 
+    /* Dashboard Info Cards */
+    .dashboard-info {
+        margin-bottom: 40px;
+    }
+
     .dashboard-info__card {
-        transition: all 0.3s;
+        height: 100%;
+        transition: all 0.3s ease;
     }
 
-    .dashboard-info__card:hover {
+    .dashboard-info__card-box {
+        background: #fff;
+        border-radius: 8px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+    .dashboard-info__card-box:hover {
         transform: translateY(-4px);
-        box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
     }
 
-    .progress {
-        background: #ecf0f1;
-        border-radius: 4px;
-        height: 8px;
+    .dashboard-info__card-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+        flex-shrink: 0;
     }
 
-    .progress-bar {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 4px;
+    .icon-color-01 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .icon-color-02 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .icon-color-03 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .icon-color-04 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .icon-color-05 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+    .icon-color-06 { background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); }
+
+    .dashboard-info__card-content {
+        flex: 1;
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 991.98px) {
-        .dashboard-wrapper .row {
-            display: flex;
-            flex-direction: column;
-        }
+    .dashboard-info__card-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin: 0;
+    }
 
-        .edumall-nav {
+    .dashboard-info__card-heading {
+        font-size: 13px;
+        color: #999;
+        margin: 5px 0 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #667eea;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #5566d9;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #667eea;
+        color: #667eea;
+        background: transparent;
+    }
+
+    .btn-outline-primary:hover {
+        background: #f5f7ff;
+    }
+
+    .btn-toggle {
+        background: none;
+        border: none;
+        padding: 8px;
+        color: #666;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-toggle:hover {
+        color: #667eea;
+    }
+
+    /* Responsive */
+    @media (max-width: 1199px) {
+        body.dashboard-nav-fixed .dashboard-nav {
             position: fixed;
-            left: 0;
-            top: 0;
-            width: 100%;
-            max-width: 300px;
-            height: 100vh;
+            width: 280px;
+            left: -280px;
             z-index: 1050;
-            transform: translateX(-100%);
+            transition: left 0.3s ease;
         }
 
-        .edumall-nav.show {
-            transform: translateX(0);
+        body.dashboard-nav-fixed .dashboard-nav.show {
+            left: 0;
         }
 
-        .close-btn {
-            display: block;
+        body.dashboard-nav-fixed .dashboard-main-wrapper {
+            margin-left: 0;
         }
 
-        .dashboard-header-wrapper {
+        .dashboard-header__toggle-menu {
+            display: flex !important;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .dashboard-header__wrap {
             flex-direction: column;
             gap: 15px;
         }
 
-        .dashboard-header__user-info {
-            flex-direction: column;
+        .dashboard-header__user {
             width: 100%;
         }
 
-        .dashboard-header__action {
+        .dashboard-header__btn,
+        .dashboard-header__toggle {
             width: 100%;
         }
 
-        .dashboard-header__action .btn {
+        .dashboard-header__btn .btn,
+        .dashboard-header__toggle .btn {
             width: 100%;
             justify-content: center;
         }
-    }
 
-    /* Pagination */
-    .pagination {
-        display: flex;
-        justify-content: center;
-        gap: 5px;
-        flex-wrap: wrap;
-        list-style: none;
-        padding: 0;
-        margin: 40px 0 0 0;
-    }
+        .dashboard-info {
+            margin-bottom: 20px;
+        }
 
-    .pagination li {
-        margin: 0;
-    }
+        .row.gy-2 {
+            --bs-gutter-y: 0.5rem;
+        }
 
-    .pagination a,
-    .pagination span {
-        padding: 8px 12px;
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        text-decoration: none;
-        color: #3498db;
-    }
-
-    .pagination a:hover {
-        background: #ecf0f1;
-    }
-
-    .pagination .active span {
-        background: #3498db;
-        color: white;
-        border-color: #3498db;
-    }
-
-    .pagination .disabled span {
-        color: #ccc;
-        cursor: not-allowed;
+        .row.gy-sm-6 {
+            --bs-gutter-y: 1.5rem;
+        }
     }
 </style>
 @endsection

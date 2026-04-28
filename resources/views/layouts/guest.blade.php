@@ -326,59 +326,68 @@
         }
     </style>
 </head>
-<body>
+<body @if(request()->routeIs('student.dashboard')) class="dashboard-page dashboard-nav-fixed" @endif>
 
-<div class="auth-wrapper">
-    <!-- Left decorative panel -->
-    <div class="auth-left">
-        <div class="brand-logo">
-            <div class="edu-logo edu-logo-lg">
-                <div class="edu-logo-shield"></div>
-                <span class="edu-logo-text">ER</span>
+@if(request()->routeIs('student.dashboard', 'courses.browse', 'courses.show'))
+    <!-- Dashboard Content -->
+    {{ $slot ?? '' }}
+    @hasSection('content')
+        @yield('content')
+    @endif
+@else
+    <!-- Auth Layout -->
+    <div class="auth-wrapper">
+        <!-- Left decorative panel -->
+        {{-- <div class="auth-left">
+            <div class="brand-logo">
+                <div class="edu-logo edu-logo-lg">
+                    <div class="edu-logo-shield"></div>
+                    <span class="edu-logo-text">ER</span>
+                </div>
             </div>
-        </div>
 
-        <div class="brand-tagline">
-            Apprenez. Grandissez.<br><span>Réussissez.</span>
-        </div>
-        <p class="brand-desc">
-            Accédez à des centaines de cours en ligne, suivez votre progression
-            et obtenez des certificats reconnus.
-        </p>
-
-        <div class="auth-illustration">
-            <img src="{{ asset('assets/images/banner-image-laptop.png') }}" alt="Illustration">
-        </div>
-
-        <div class="auth-stats">
-            <div class="auth-stat">
-                <strong>500+</strong>
-                <span>Cours</span>
+            <div class="brand-tagline">
+                Apprenez. Grandissez.<br><span>Réussissez.</span>
             </div>
-            <div class="auth-stat">
-                <strong>12K+</strong>
-                <span>Étudiants</span>
+            <p class="brand-desc">
+                Accédez à des centaines de cours en ligne, suivez votre progression
+                et obtenez des certificats reconnus.
+            </p>
+
+            <div class="auth-illustration">
+                <img src="{{ asset('assets/images/banner-image-laptop.png') }}" alt="Illustration">
             </div>
-            <div class="auth-stat">
-                <strong>200+</strong>
-                <span>Instructeurs</span>
+
+            <div class="auth-stats">
+                <div class="auth-stat">
+                    <strong>500+</strong>
+                    <span>Cours</span>
+                </div>
+                <div class="auth-stat">
+                    <strong>12K+</strong>
+                    <span>Étudiants</span>
+                </div>
+                <div class="auth-stat">
+                    <strong>200+</strong>
+                    <span>Instructeurs</span>
+                </div>
+            </div>
+        </div> --}}
+
+        <!-- Right form panel -->
+        <div class="auth-right">
+            <a href="{{ url('/') }}" class="auth-home-btn" title="Back to Home">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="auth-form-wrap">
+                {{ $slot ?? '' }}
+                @hasSection('content')
+                    @yield('content')
+                @endif
             </div>
         </div>
     </div>
-
-    <!-- Right form panel -->
-    <div class="auth-right">
-        <a href="{{ url('/') }}" class="auth-home-btn" title="Back to Home">
-            <i class="fas fa-arrow-left"></i>
-        </a>
-        <div class="auth-form-wrap">
-            {{ $slot ?? '' }}
-            @hasSection('content')
-                @yield('content')
-            @endif
-        </div>
-    </div>
-</div>
+@endif
 
 <!-- JS Vendor -->
 <script src="{{ asset('assets/js/vendor/jquery-3.6.0.min.js') }}"></script>

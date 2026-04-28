@@ -41,6 +41,6 @@ class StudentDashboardController extends Controller
             'total_heures' => $etudiant->cours->count() * 10,
         ];
 
-        return view('student.dashboard', compact('etudiant', 'mesCours', 'coursRecommandes', 'stats'));
+        return view('student.dashboard-edumall', compact('etudiant', 'mesCours', 'coursRecommandes', 'stats'));
     }
 }

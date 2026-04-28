@@ -89,7 +89,7 @@ class CourseController extends Controller
         // Get categories for filter dropdown
         $categories = Categorie::all();
 
-        return view('courses.browse', compact('courses', 'categories', 'surveyResponse'));
+        return view('courses.browse-edumall', compact('courses', 'categories', 'surveyResponse'));
     }
 
     /**

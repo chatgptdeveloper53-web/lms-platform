@@ -7,6 +7,8 @@ use App\Models\Cours;
 use App\Models\Categorie;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class CourseController extends Controller
 {
@@ -63,7 +65,22 @@ class CourseController extends Controller
                 return $b['score'] <=> $a['score'];
             });
 
-            $courses = collect($coursesWithScores)->map(fn($item) => $item['course'])->paginate(9);
+            // Extract just the courses and manually paginate
+            $sortedCourses = collect($coursesWithScores)->map(fn($item) => $item['course']);
+            $perPage = 9;
+            $page = Paginator::resolveCurrentPage();
+            $items = $sortedCourses->slice(($page - 1) * $perPage, $perPage)->values();
+
+            $courses = new LengthAwarePaginator(
+                $items,
+                $sortedCourses->count(),
+                $perPage,
+                $page,
+                [
+                    'path' => Paginator::resolveCurrentPath(),
+                    'query' => request()->query(),
+                ]
+            );
         } else {
             // If no survey, show all courses ordered by creation
             $courses = $query->orderBy('date_creation', 'desc')->paginate(9);

@@ -31,6 +31,8 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
 
+    
+
     // Instructors
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

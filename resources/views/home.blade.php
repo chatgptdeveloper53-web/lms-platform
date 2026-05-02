@@ -152,7 +152,7 @@
                             <!-- Slider Image Start -->
                             <div class="slider-image pb-0">
                                 <div class="slider-image__image text-center" data-aos="fade-up" data-aos-duration="1000">
-                                    <img src="/assets/images/home-02-hero-image.png" alt="Image principale" width="449" height="541">
+                                    <img src="{{ asset('assets/images/home-02-hero-image.png') }}" alt="Image principale" width="449" height="541">
                                 </div>
 
                                 <div class="slider-image-widget-02" data-aos="zoom-in-left" data-aos-duration="1000" data-aos-delay="1000">
@@ -176,14 +176,73 @@
                     </div>
                 </div>
 
-                <img class="slider-section__shape-01" data-depth="0.8" src="/assets/images/shape/edumall-shape-grid-dots.png" alt="Forme" width="417" height="371">
+                <img class="slider-section__shape-01" data-depth="0.8" src="{{ asset('assets/images/shape/edumall-shape-grid-dots.png') }}" alt="Forme" width="417" height="371">
                 <div class="slider-section__shape-02" data-depth="-1"></div>
                 <div class="slider-section__shape-03" data-depth="-1.6"></div>
-                <img class="slider-section__shape-04" data-depth="-0.6" src="/assets/images/shape/edumall-shape-01.png" alt="Forme" width="179" height="178">
+                <img class="slider-section__shape-04" data-depth="-0.6" src="{{ asset('assets/images/shape/edumall-shape-01.png') }}" alt="Forme" width="179" height="178">
 
             </div>
         </div>
         <!-- Slider Section End -->
+
+        <!-- Top Categories Start -->
+        <div class="section-padding-02" style="background: #f8f9fa;">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <!-- Section Title Start -->
+                        <div class="section-title" data-aos="fade-up" data-aos-duration="1000">
+                            <h2 class="section-title__title">Top <mark>Categories</mark></h2>
+                        </div>
+                        <!-- Section Title End -->
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- Category Start -->
+                        <div class="section-btn-02 text-sm-end" data-aos="fade-up" data-aos-duration="1000">
+                            <a class="btn btn-light btn-hover-primary" href="{{ route('courses.browse') }}">Voir tout</a>
+                        </div>
+                        <!-- Category End -->
+                    </div>
+                </div>
+
+                <div class="row g-6">
+                    @foreach($categories as $categorie)
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <!-- Category Card Start -->
+                            <div class="category-card" data-aos="fade-up" data-aos-duration="1000" style="background: white; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit; display: block;">
+                                <div style="font-size: 48px; margin-bottom: 15px; color: #667eea;">
+                                    @switch($categorie->nom)
+                                        @case('Web Development')
+                                            <i class="edumi edumi-code"></i>
+                                        @break
+                                        @case('Mobile')
+                                            <i class="edumi edumi-mobile"></i>
+                                        @break
+                                        @case('Data Science')
+                                            <i class="edumi edumi-analytics"></i>
+                                        @break
+                                        @case('Design')
+                                            <i class="edumi edumi-layout"></i>
+                                        @break
+                                        @case('Cloud Computing')
+                                            <i class="edumi edumi-cloud"></i>
+                                        @break
+                                        @default
+                                            <i class="edumi edumi-book"></i>
+                                    @endswitch
+                                </div>
+                                <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 10px 0; color: #333;">{{ $categorie->nom }}</h4>
+                                <p style="font-size: 13px; color: #999; margin: 0;">{{ $categorie->description ?? '' }}</p>
+                            </div>
+                            <!-- Category Card End -->
+                        </div>
+                    @endforeach
+                </div>
+
+            </div>
+        </div>
+        <!-- Top Categories End -->
 
         <!-- Guides Start -->
         <div class="section-padding-02">
@@ -211,7 +270,7 @@
                         <!-- Edumall Box Item Start -->
                         <div class="edumall-box-item text-center" data-aos="fade-up" data-aos-duration="1000">
                             <div class="edumall-box-item__icon">
-                                <img src="/assets/images/icon/image-box-01.png" alt="Icône" width="99" height="100">
+                                <img src="{{ asset('assets/images/icon/image-box-01.png') }}" alt="Icône" width="99" height="100">
                             </div>
                             <div class="edumall-box-item__content">
                                 <h4 class="edumall-box-item__title">Apprenez les compétences essentielles</h4>
@@ -224,7 +283,7 @@
                     <div class="col-lg-3 col-sm-6">
                         <div class="edumall-box-item text-center" data-aos="fade-up" data-aos-duration="1000">
                             <div class="edumall-box-item__icon">
-                                <img src="/assets/images/icon/image-box-02.png" alt="Icône" width="100" height="100">
+                                <img src="{{ asset('assets/images/icon/image-box-02.png') }}" alt="Icône" width="100" height="100">
                             </div>
                             <div class="edumall-box-item__content">
                                 <h4 class="edumall-box-item__title">Obtenez des certificats et diplômes</h4>
@@ -236,7 +295,7 @@
                     <div class="col-lg-3 col-sm-6">
                         <div class="edumall-box-item text-center" data-aos="fade-up" data-aos-duration="1000">
                             <div class="edumall-box-item__icon">
-                                <img src="/assets/images/icon/image-box-03.png" alt="Icône" width="100" height="100">
+                                <img src="{{ asset('assets/images/icon/image-box-03.png') }}" alt="Icône" width="100" height="100">
                             </div>
                             <div class="edumall-box-item__content">
                                 <h4 class="edumall-box-item__title">Préparez-vous pour votre prochaine carrière</h4>
@@ -248,7 +307,7 @@
                     <div class="col-lg-3 col-sm-6">
                         <div class="edumall-box-item text-center" data-aos="fade-up" data-aos-duration="1000">
                             <div class="edumall-box-item__icon">
-                                <img src="/assets/images/icon/image-box-04.png" alt="Icône" width="90" height="100">
+                                <img src="{{ asset('assets/images/icon/image-box-04.png') }}" alt="Icône" width="90" height="100">
                             </div>
                             <div class="edumall-box-item__content">
                                 <h4 class="edumall-box-item__title">Maîtrisez différents domaines</h4>
@@ -261,6 +320,93 @@
             </div>
         </div>
         <!-- Guides End -->
+
+        <!-- Popular Courses Start -->
+        <div class="section-padding-02" style="background: white;">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <!-- Section Title Start -->
+                        <div class="section-title" data-aos="fade-up" data-aos-duration="1000">
+                            <h2 class="section-title__title">Cours <mark>Populaires</mark></h2>
+                        </div>
+                        <!-- Section Title End -->
+                    </div>
+                    <div class="col-sm-4">
+                        <!-- Category Start -->
+                        <div class="section-btn-02 text-sm-end" data-aos="fade-up" data-aos-duration="1000">
+                            <a class="btn btn-light btn-hover-primary" href="{{ route('courses.browse') }}">Voir tous les cours</a>
+                        </div>
+                        <!-- Category End -->
+                    </div>
+                </div>
+
+                <div class="row g-6">
+                    @foreach($courses as $cours)
+                        <div class="col-lg-3 col-md-6">
+                            <!-- Course Card Start -->
+                            <div class="edumall-course edumall-course--style-01" data-aos="fade-up" data-aos-duration="1000" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s;">
+                                <div class="edumall-course__thumbnail" style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; color: white; position: relative;">
+                                    📚
+                                    @if($cours->nombre_vues > 100)
+                                        <span style="position: absolute; top: 10px; right: 10px; background: #27ae60; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">⭐ Populaire</span>
+                                    @endif
+                                </div>
+                                <div class="edumall-course__content" style="padding: 20px;">
+                                    <h4 class="edumall-course__title" style="font-size: 16px; font-weight: 700; margin: 0 0 10px 0; min-height: 40px;">
+                                        <a href="#" style="color: #333; text-decoration: none;">{{ $cours->titre }}</a>
+                                    </h4>
+                                    <p class="edumall-course__instructor" style="font-size: 13px; color: #999; margin: 0 0 15px 0;">{{ $cours->enseignant->user->nom ?? 'Instructeur' }}</p>
+
+                                    @if($cours->categorie)
+                                        <p class="edumall-course__category" style="display: inline-block; background: #ecf0f1; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #666; margin: 0 0 10px 0;">{{ $cours->categorie->nom }}</p>
+                                    @endif
+
+                                    <!-- Level and Duration -->
+                                    <div style="display: flex; gap: 8px; margin: 10px 0; font-size: 12px;">
+                                        <span style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px;">
+                                            @switch($cours->niveau->value)
+                                                @case('debutant') 🌱 Débutant @break
+                                                @case('intermediaire') 📈 Intermédiaire @break
+                                                @case('avance') ⭐ Avancé @break
+                                            @endswitch
+                                        </span>
+                                        <span style="background: #d1ecf1; color: #0c5460; padding: 4px 8px; border-radius: 4px;">
+                                            ⏱️ {{ $cours->duree_estimee ?? 'N/A' }}h
+                                        </span>
+                                    </div>
+
+                                    <p class="edumall-course__description" style="font-size: 13px; color: #666; height: 40px; overflow: hidden; margin: 10px 0;">
+                                        {{ Str::limit($cours->description, 65) }}
+                                    </p>
+
+                                    <!-- Stats -->
+                                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #999; margin: 10px 0; padding: 10px 0; border-top: 1px solid #eee;">
+                                        <span>👥 {{ $cours->etudiants->count() }} inscrits</span>
+                                        <span>👁️ {{ $cours->nombre_vues ?? 0 }} vues</span>
+                                    </div>
+
+                                    <div class="edumall-course__footer">
+                                        @if(auth()->check() && auth()->user()->role->value === 'etudiant')
+                                            <form method="POST" action="{{ route('courses.enroll', $cours->id) }}" style="width: 100%; margin: 0;">
+                                                @csrf
+                                                <button type="submit" class="btn btn-sm btn-primary" style="width: 100%; background: #667eea; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600;">S'inscrire</button>
+                                            </form>
+                                        @else
+                                            <a href="{{ route('login') }}" class="btn btn-sm btn-primary" style="width: 100%; background: #667eea; color: white; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; display: block; text-align: center; text-decoration: none;">S'inscrire</a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Course Card End -->
+                        </div>
+                    @endforeach
+                </div>
+
+            </div>
+        </div>
+        <!-- Popular Courses End -->
 
         <div class="footer-section footer-bg-1">
             <div class="footer-widget-area section-padding-01">
@@ -340,29 +486,29 @@
     <!-- JS Vendor, Plugins & Activation Script Files -->
 
     <!-- Vendors JS -->
-    <script src="/assets/js/vendor/modernizr-3.11.7.min.js"></script>
-    <script src="/assets/js/vendor/jquery-3.6.0.min.js"></script>
-    <script src="/assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
-    <script src="/assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('assets/js/vendor/modernizr-3.11.7.min.js"></script>
+    <script src="{{ asset('assets/js/vendor/jquery-3.6.0.min.js"></script>
+    <script src="{{ asset('assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
+    <script src="{{ asset('assets/js/vendor/bootstrap.bundle.min.js"></script>
 
     <!-- Plugins JS -->
-    <script src="/assets/js/plugins/aos.js"></script>
-    <script src="/assets/js/plugins/parallax.js"></script>
-    <script src="/assets/js/plugins/swiper-bundle.min.js"></script>
-    <script src="/assets/js/plugins/perfect-scrollbar.min.js"></script>
-    <script src="/assets/js/plugins/jquery.powertip.min.js"></script>
-    <script src="/assets/js/plugins/nice-select.min.js"></script>
-    <script src="/assets/js/plugins/glightbox.min.js"></script>
-    <script src="/assets/js/plugins/jquery.sticky-kit.min.js"></script>
-    <script src="/assets/js/plugins/imagesloaded.pkgd.min.js"></script>
-    <script src="/assets/js/plugins/masonry.pkgd.min.js"></script>
-    <script src="/assets/js/plugins/flatpickr.js"></script>
-    <script src="/assets/js/plugins/range-slider.js"></script>
-    <script src="/assets/js/plugins/select2.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/aos.js"></script>
+    <script src="{{ asset('assets/js/plugins/parallax.js"></script>
+    <script src="{{ asset('assets/js/plugins/swiper-bundle.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/perfect-scrollbar.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/jquery.powertip.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/nice-select.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/glightbox.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/jquery.sticky-kit.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/imagesloaded.pkgd.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/masonry.pkgd.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/flatpickr.js"></script>
+    <script src="{{ asset('assets/js/plugins/range-slider.js"></script>
+    <script src="{{ asset('assets/js/plugins/select2.min.js"></script>
 
 
     <!-- Activation JS -->
-    <script src="/assets/js/main.js"></script>
+    <script src="{{ asset('assets/js/main.js"></script>
 
 
 </body>

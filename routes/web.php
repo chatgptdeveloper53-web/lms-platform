@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\InstructorDashboardController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -30,9 +31,11 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
 
-    
-
     // Instructors
+    if ($user->role->value === 'enseignant') {
+        return redirect()->route('instructor.dashboard');
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -46,6 +49,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/survey/initial', [SurveyController::class, 'initialSurvey'])->name('survey.initial');
     Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
     Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+    Route::get('/instructor/dashboard', [InstructorDashboardController::class, 'index'])->name('instructor.dashboard');
 
     // Courses
     Route::get('/courses/browse', [CourseController::class, 'browse'])->name('courses.browse');

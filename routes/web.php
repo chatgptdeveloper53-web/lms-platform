@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CompetenceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\StudentProgressController;
 use App\Http\Controllers\InstructorDashboardController;
 use App\Http\Controllers\InstructorCourseController;
 use App\Http\Controllers\CourseContentController;
@@ -51,6 +52,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/survey/initial', [SurveyController::class, 'initialSurvey'])->name('survey.initial');
     Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
     Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
+    Route::get('/student/progress', [StudentProgressController::class, 'index'])->name('student.progress.index');
+    Route::get('/student/progress/{cours}', [StudentProgressController::class, 'show'])->name('student.progress.show');
+    Route::put('/student/progress/{cours}', [StudentProgressController::class, 'update'])->name('student.progress.update');
     Route::get('/instructor/dashboard', [InstructorDashboardController::class, 'index'])->name('instructor.dashboard');
 
     // Instructor Course Management

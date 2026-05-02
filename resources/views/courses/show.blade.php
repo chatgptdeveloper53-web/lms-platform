@@ -104,7 +104,7 @@
                             <div style="background: #27ae60; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; font-weight: 600;">
                                 ✓ Vous êtes inscrit à ce cours
                             </div>
-                            <a href="#" class="btn btn-primary" style="width: 100%; display: block; text-align: center; padding: 12px; background: #3498db; color: white; text-decoration: none; border-radius: 6px; border: none;">Continuer le cours</a>
+                            <a href="{{ route('courses.content.index', $cours->id) }}" class="btn btn-primary" style="width: 100%; display: block; text-align: center; padding: 12px; background: #3498db; color: white; text-decoration: none; border-radius: 6px; border: none; font-weight: 600;">▶️ Continuer le cours</a>
                         @else
                             <form method="POST" action="{{ route('courses.enroll', $cours->id) }}" style="width: 100%; margin-bottom: 20px;">
                                 @csrf

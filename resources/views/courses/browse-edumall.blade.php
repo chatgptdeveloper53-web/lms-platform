@@ -128,7 +128,7 @@
                                             @endif
                                         </div>
                                         <div class="edumall-course__content">
-                                            <h4 class="edumall-course__title"><a href="#">{{ $cours->titre }}</a></h4>
+                                            <h4 class="edumall-course__title"><a href="{{ route('courses.show', $cours->id) }}">{{ $cours->titre }}</a></h4>
                                             <p class="edumall-course__instructor"><a href="#">{{ $cours->enseignant->user->nom ?? 'Instructeur' }}</a></p>
 
                                             @if($cours->categorie)

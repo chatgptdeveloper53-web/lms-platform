@@ -355,7 +355,7 @@
                                 </div>
                                 <div class="edumall-course__content" style="padding: 20px;">
                                     <h4 class="edumall-course__title" style="font-size: 16px; font-weight: 700; margin: 0 0 10px 0; min-height: 40px;">
-                                        <a href="#" style="color: #333; text-decoration: none;">{{ $cours->titre }}</a>
+                                        <a href="{{ route('courses.show', $cours->id) }}" style="color: #333; text-decoration: none;">{{ $cours->titre }}</a>
                                     </h4>
                                     <p class="edumall-course__instructor" style="font-size: 13px; color: #999; margin: 0 0 15px 0;">{{ $cours->enseignant->user->nom ?? 'Instructeur' }}</p>
 

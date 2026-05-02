@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\InstructorDashboardController;
+use App\Http\Controllers\InstructorCourseController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -50,6 +51,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/survey/initial', [SurveyController::class, 'submitInitialSurvey'])->name('survey.submit');
     Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])->name('student.dashboard');
     Route::get('/instructor/dashboard', [InstructorDashboardController::class, 'index'])->name('instructor.dashboard');
+
+    // Instructor Course Management
+    Route::prefix('instructor/courses')->name('instructor.courses.')->group(function () {
+        Route::get('/create', [InstructorCourseController::class, 'create'])->name('create');
+        Route::post('/', [InstructorCourseController::class, 'store'])->name('store');
+        Route::get('/{cours}/edit', [InstructorCourseController::class, 'edit'])->name('edit');
+        Route::put('/{cours}', [InstructorCourseController::class, 'update'])->name('update');
+        Route::delete('/{cours}', [InstructorCourseController::class, 'destroy'])->name('destroy');
+    });
 
     // Courses
     Route::get('/courses/browse', [CourseController::class, 'browse'])->name('courses.browse');

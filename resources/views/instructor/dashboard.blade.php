@@ -33,7 +33,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#">
+                        <a href="{{ route('instructor.courses.create') }}">
                             <i class="edumi edumi-plus-circle"></i>
                             <span class="text">Créer un Cours</span>
                         </a>
@@ -104,7 +104,7 @@
                 </div>
 
                 <div class="dashboard-header__btn">
-                    <a class="btn btn-outline-primary" href="#"><i class="edumi edumi-plus-circle"></i> <span class="text">Créer un Cours</span></a>
+                    <a class="btn btn-outline-primary" href="{{ route('instructor.courses.create') }}"><i class="edumi edumi-plus-circle"></i> <span class="text">Créer un Cours</span></a>
                 </div>
 
                 <div class="dashboard-header__toggle">
@@ -215,7 +215,7 @@
 
                                         <div class="edumall-course__footer" style="display: flex; gap: 8px; margin-top: 15px;">
                                             <a href="{{ route('courses.show', $cours->id) }}" class="btn btn-sm" style="flex: 1; background: #3498db; color: white; padding: 8px 12px; border-radius: 6px; text-align: center; text-decoration: none; font-size: 12px; border: none;">Voir le Cours</a>
-                                            <a href="#" class="btn btn-sm" style="flex: 1; background: #95a5a6; color: white; padding: 8px 12px; border-radius: 6px; text-align: center; text-decoration: none; font-size: 12px; border: none;">Éditer</a>
+                                            <a href="{{ route('instructor.courses.edit', $cours->id) }}" class="btn btn-sm" style="flex: 1; background: #95a5a6; color: white; padding: 8px 12px; border-radius: 6px; text-align: center; text-decoration: none; font-size: 12px; border: none;">Éditer</a>
                                         </div>
                                     </div>
                                 </div>
@@ -226,7 +226,7 @@
             @else
                 <div style="margin-top: 40px; text-align: center; padding: 60px 40px; background: white; border-radius: 12px;">
                     <p style="font-size: 16px; color: #666; margin-bottom: 20px;">Vous n'avez pas encore créé de cours.</p>
-                    <a href="#" class="btn btn-primary" style="padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Créer mon premier cours</a>
+                    <a href="{{ route('instructor.courses.create') }}" class="btn btn-primary" style="padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 6px; display: inline-block;">Créer mon premier cours</a>
                 </div>
             @endif
             <!-- My Courses Section End -->

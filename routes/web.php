@@ -10,6 +10,7 @@ use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\InstructorDashboardController;
 use App\Http\Controllers\InstructorCourseController;
+use App\Http\Controllers\CourseContentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +66,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/courses/browse', [CourseController::class, 'browse'])->name('courses.browse');
     Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
     Route::post('/courses/{course}/enroll', [CourseController::class, 'enroll'])->name('courses.enroll');
+
+    // Course Content
+    Route::get('/courses/{course}/content', [CourseContentController::class, 'index'])->name('courses.content.index');
+    Route::get('/courses/{course}/content/{contenu}', [CourseContentController::class, 'show'])->name('courses.content.show');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {

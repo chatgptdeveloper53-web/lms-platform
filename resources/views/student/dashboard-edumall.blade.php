@@ -43,9 +43,15 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#">
+                        <a href="{{ route('courses.browse') }}">
                             <i class="edumi edumi-open-book"></i>
                             <span class="text">Mes Cours</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('student.progress.index') }}">
+                            <i class="edumi edumi-chart-line"></i>
+                            <span class="text">Mes Progrès</span>
                         </a>
                     </li>
                     <li>

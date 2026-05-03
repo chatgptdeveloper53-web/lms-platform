@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cours;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class StudentProgressController extends Controller
 {
@@ -12,7 +15,8 @@ class StudentProgressController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
+        /** @var User $user */
+        $user = Auth::user();
 
         // Check if user is a student
         if ($user->role->value !== 'etudiant' || !$user->etudiant) {
@@ -26,7 +30,9 @@ class StudentProgressController extends Controller
             ->map(fn($cours) => [
                 'course' => $cours,
                 'progress' => $cours->pivot->progression ?? 0,
-                'date_inscription' => $cours->pivot->date_inscription,
+                'date_inscription' => $cours->pivot->date_inscription
+                    ? Carbon::parse($cours->pivot->date_inscription)
+                    : null,
             ]);
 
         // Calculate overall progress
@@ -42,7 +48,8 @@ class StudentProgressController extends Controller
      */
     public function show(Cours $cours)
     {
-        $user = auth()->user();
+        /** @var User $user */
+        $user = Auth::user();
 
         // Check if user is a student
         if ($user->role->value !== 'etudiant' || !$user->etudiant) {
@@ -56,7 +63,9 @@ class StudentProgressController extends Controller
         }
 
         $progress = $enrollment->pivot->progression ?? 0;
-        $dateInscription = $enrollment->pivot->date_inscription;
+        $dateInscription = $enrollment->pivot->date_inscription
+            ? Carbon::parse($enrollment->pivot->date_inscription)
+            : null;
 
         // Get course sections and contents
         $sections = $cours->sections()->with('contenus')->get();
@@ -73,7 +82,8 @@ class StudentProgressController extends Controller
      */
     public function update(Request $request, Cours $cours)
     {
-        $user = auth()->user();
+        /** @var User $user */
+        $user = Auth::user();
 
         // Check if user is a student
         if ($user->role->value !== 'etudiant' || !$user->etudiant) {

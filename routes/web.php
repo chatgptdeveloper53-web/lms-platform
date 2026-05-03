@@ -72,8 +72,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/courses/{course}/enroll', [CourseController::class, 'enroll'])->name('courses.enroll');
 
     // Course Content
-    Route::get('/courses/{course}/content', [CourseContentController::class, 'index'])->name('courses.content.index');
-    Route::get('/courses/{course}/content/{contenu}', [CourseContentController::class, 'show'])->name('courses.content.show');
+    Route::get('/courses/{cours}/content', [CourseContentController::class, 'index'])->name('courses.content.index');
+    Route::get('/courses/{cours}/content/{contenu}', [CourseContentController::class, 'show'])->name('courses.content.show');
 });
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {

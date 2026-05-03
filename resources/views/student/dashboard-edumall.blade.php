@@ -114,7 +114,7 @@
 
     <!-- Dashboard Header Start -->
     <div class="dashboard-header">
-        <div class="container">
+        <div class="container-fluid px-4">
             <!-- Dashboard Header Wrapper Start -->
             <div class="dashboard-header__wrap">
 
@@ -157,7 +157,7 @@
     <!-- Dashboard Content Start -->
     <div class="dashboard-content">
 
-        <div class="container">
+        <div class="container-fluid px-4">
             <h4 class="dashboard-title">Mon Tableau de Bord</h4>
 
             <!-- Dashboard Info Start -->
@@ -262,15 +262,14 @@
         position: fixed;
         left: 0;
         top: 0;
-        width: 280px;
         height: 100vh;
-        z-index: 1000;
+        z-index: 1050;
         margin: 0;
         padding: 0;
     }
 
     body.dashboard-nav-fixed .dashboard-main-wrapper {
-        margin-left: 280px;
+        margin-left: 0;
         padding: 0;
     }
 

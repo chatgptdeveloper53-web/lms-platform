@@ -13,11 +13,12 @@ class StudentDashboardController extends Controller
         $user = auth()->user();
 
         // Only students can access
-        if ($user->role !== Role::Etudiant || !$user->etudiant) {
+        if ($user->role !== Role::Etudiant) {
             abort(403, 'Accès réservé aux étudiants.');
         }
 
-        $etudiant = $user->etudiant;
+        $etudiant = $user->etudiant
+            ?? $user->etudiant()->create(['progression_globale' => 0]);
 
         // Mes cours (enrolled)
         $mesCours = $etudiant->cours()

@@ -326,9 +326,9 @@
         }
     </style>
 </head>
-<body @if(request()->routeIs('student.dashboard')) class="dashboard-page dashboard-nav-fixed" @endif>
+<body @if(request()->routeIs('student.*', 'instructor.*')) class="dashboard-page dashboard-nav-fixed" @endif>
 
-@if(request()->routeIs('student.dashboard', 'courses.browse', 'courses.show'))
+@if(request()->routeIs('student.*', 'instructor.*', 'courses.browse', 'courses.show', 'courses.content.*'))
     <!-- Dashboard Content -->
     {{ $slot ?? '' }}
     @hasSection('content')

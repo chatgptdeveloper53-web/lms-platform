@@ -64,6 +64,7 @@ class CourseContentController extends Controller
             abort(404, 'Le contenu demandé n\'existe pas.');
         }
 
+
         // Increment view count
         $contenu->increment('nombre_vues');
 

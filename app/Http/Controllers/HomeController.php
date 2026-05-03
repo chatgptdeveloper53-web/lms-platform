@@ -20,6 +20,6 @@ class HomeController extends Controller
             ->limit(8)
             ->get();
 
-        return view('home', compact('categories', 'courses'));
+        return view('welcome', compact('categories', 'courses'));
     }
 }

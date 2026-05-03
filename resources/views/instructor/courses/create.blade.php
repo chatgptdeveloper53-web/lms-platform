@@ -1,271 +1,116 @@
-@extends('layouts.guest')
+@extends('layouts.instructor')
 
 @section('title', 'Créer un cours')
 
-@section('content')
-<main class="main-wrapper">
-    <!-- Page Banner Start -->
-    <div class="page-banner bg-color-05">
-        <div class="page-banner__wrapper">
-            <div class="container">
-                <div class="page-breadcrumb">
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="{{ route('instructor.dashboard') }}">Tableau de bord</a></li>
-                        <li class="breadcrumb-item active">Créer un cours</li>
-                    </ul>
-                </div>
-                <div class="page-banner__caption text-center">
-                    <h2 class="page-banner__main-title">Créer un nouveau cours</h2>
-                    <p class="page-banner__description">Partagez vos connaissances avec nos étudiants</p>
-                </div>
+@section('header-action')
+    <a class="btn btn-outline-primary" href="{{ route('instructor.dashboard') }}">
+        <i class="fas fa-arrow-left"></i>
+        <span class="text">Retour au tableau de bord</span>
+    </a>
+@endsection
+
+@section('dashboard-content')
+<h4 class="dashboard-title">Créer un nouveau cours</h4>
+
+@if($errors->any())
+    <div style="background:#fdecea;border:1px solid #f5c6cb;border-radius:8px;padding:14px 18px;margin-bottom:24px;color:#721c24;font-size:13px;">
+        <ul style="margin:0;padding-left:18px;">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+<div class="instructor-form-card">
+    <form action="{{ route('instructor.courses.store') }}" method="POST">
+        @csrf
+
+        <div class="form-group">
+            <label for="titre">Titre du cours <span style="color:#e74c3c;">*</span></label>
+            <input type="text" id="titre" name="titre"
+                   class="form-control @error('titre') is-invalid @enderror"
+                   placeholder="Ex: Introduction à Laravel"
+                   value="{{ old('titre') }}">
+            @error('titre')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description <span style="color:#e74c3c;">*</span></label>
+            <textarea id="description" name="description" rows="5"
+                      class="form-control @error('description') is-invalid @enderror"
+                      placeholder="Décrivez votre cours en détail">{{ old('description') }}</textarea>
+            @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="form-group">
+            <label for="objectifs">Objectifs <span style="color:#999;font-weight:400;">(optionnel)</span></label>
+            <textarea id="objectifs" name="objectifs" rows="4"
+                      class="form-control @error('objectifs') is-invalid @enderror"
+                      placeholder="Listez les objectifs d'apprentissage (un par ligne)">{{ old('objectifs') }}</textarea>
+            @error('objectifs')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        <div style="display:flex;gap:20px;">
+            <div class="form-group" style="flex:1;">
+                <label for="niveau">Niveau <span style="color:#e74c3c;">*</span></label>
+                <select id="niveau" name="niveau"
+                        class="form-control @error('niveau') is-invalid @enderror">
+                    <option value="">Sélectionner un niveau</option>
+                    <option value="debutant"      {{ old('niveau') === 'debutant'      ? 'selected' : '' }}>Débutant</option>
+                    <option value="intermediaire" {{ old('niveau') === 'intermediaire' ? 'selected' : '' }}>Intermédiaire</option>
+                    <option value="avance"        {{ old('niveau') === 'avance'        ? 'selected' : '' }}>Avancé</option>
+                </select>
+                @error('niveau')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group" style="flex:1;">
+                <label for="duree_estimee">Durée estimée (heures) <span style="color:#e74c3c;">*</span></label>
+                <input type="number" id="duree_estimee" name="duree_estimee" min="1"
+                       class="form-control @error('duree_estimee') is-invalid @enderror"
+                       placeholder="Ex: 10"
+                       value="{{ old('duree_estimee') }}">
+                @error('duree_estimee')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
         </div>
-    </div>
-    <!-- Page Banner End -->
 
-    <!-- Course Form Start -->
-    <div style="padding: 60px 0; background: white;">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <form action="{{ route('instructor.courses.store') }}" method="POST" style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                        @csrf
+        <div style="display:flex;gap:20px;">
+            <div class="form-group" style="flex:1;">
+                <label for="categorie_id">Catégorie <span style="color:#e74c3c;">*</span></label>
+                <select id="categorie_id" name="categorie_id"
+                        class="form-control @error('categorie_id') is-invalid @enderror">
+                    <option value="">Sélectionner une catégorie</option>
+                    @foreach($categories as $categorie)
+                        <option value="{{ $categorie->id }}" {{ old('categorie_id') == $categorie->id ? 'selected' : '' }}>
+                            {{ $categorie->nom }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('categorie_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
 
-                        <!-- Title -->
-                        <div class="mb-4">
-                            <label for="titre" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Titre du cours <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <input
-                                type="text"
-                                id="titre"
-                                name="titre"
-                                class="form-control @error('titre') is-invalid @enderror"
-                                placeholder="Ex: Introduction à Laravel"
-                                value="{{ old('titre') }}"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;"
-                            >
-                            @error('titre')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Description -->
-                        <div class="mb-4">
-                            <label for="description" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Description <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <textarea
-                                id="description"
-                                name="description"
-                                rows="5"
-                                class="form-control @error('description') is-invalid @enderror"
-                                placeholder="Décrivez votre cours en détail"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-family: inherit;"
-                            >{{ old('description') }}</textarea>
-                            @error('description')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Objectives -->
-                        <div class="mb-4">
-                            <label for="objectifs" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Objectifs (optionnel)
-                            </label>
-                            <textarea
-                                id="objectifs"
-                                name="objectifs"
-                                rows="4"
-                                class="form-control @error('objectifs') is-invalid @enderror"
-                                placeholder="Listez les objectifs d'apprentissage (un par ligne)"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-family: inherit;"
-                            >{{ old('objectifs') }}</textarea>
-                            @error('objectifs')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Level -->
-                        <div class="mb-4">
-                            <label for="niveau" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Niveau <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <select
-                                id="niveau"
-                                name="niveau"
-                                class="form-control @error('niveau') is-invalid @enderror"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;"
-                            >
-                                <option value="">Sélectionner un niveau</option>
-                                <option value="debutant" {{ old('niveau') === 'debutant' ? 'selected' : '' }}>🌱 Débutant</option>
-                                <option value="intermediaire" {{ old('niveau') === 'intermediaire' ? 'selected' : '' }}>📈 Intermédiaire</option>
-                                <option value="avance" {{ old('niveau') === 'avance' ? 'selected' : '' }}>⭐ Avancé</option>
-                            </select>
-                            @error('niveau')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Estimated Duration -->
-                        <div class="mb-4">
-                            <label for="duree_estimee" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Durée estimée (en heures) <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <input
-                                type="number"
-                                id="duree_estimee"
-                                name="duree_estimee"
-                                min="1"
-                                class="form-control @error('duree_estimee') is-invalid @enderror"
-                                placeholder="Ex: 10"
-                                value="{{ old('duree_estimee') }}"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;"
-                            >
-                            @error('duree_estimee')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Category -->
-                        <div class="mb-4">
-                            <label for="categorie_id" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Catégorie <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <select
-                                id="categorie_id"
-                                name="categorie_id"
-                                class="form-control @error('categorie_id') is-invalid @enderror"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;"
-                            >
-                                <option value="">Sélectionner une catégorie</option>
-                                @foreach($categories as $categorie)
-                                    <option value="{{ $categorie->id }}" {{ old('categorie_id') == $categorie->id ? 'selected' : '' }}>
-                                        {{ $categorie->nom }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('categorie_id')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Status -->
-                        <div class="mb-4">
-                            <label for="statut" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
-                                Statut <span style="color: #e74c3c;">*</span>
-                            </label>
-                            <select
-                                id="statut"
-                                name="statut"
-                                class="form-control @error('statut') is-invalid @enderror"
-                                style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;"
-                            >
-                                <option value="">Sélectionner un statut</option>
-                                <option value="brouillon" {{ old('statut') === 'brouillon' ? 'selected' : '' }}>📝 Brouillon</option>
-                                <option value="en_attente_validation" {{ old('statut') === 'en_attente_validation' ? 'selected' : '' }}>⏳ En attente de validation</option>
-                                <option value="publie" {{ old('statut') === 'publie' ? 'selected' : '' }}>✓ Publié</option>
-                                <option value="archive" {{ old('statut') === 'archive' ? 'selected' : '' }}>📦 Archivé</option>
-                            </select>
-                            @error('statut')
-                                <div style="color: #e74c3c; font-size: 13px; margin-top: 5px;">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- Buttons -->
-                        <div style="display: flex; gap: 15px; margin-top: 30px;">
-                            <button
-                                type="submit"
-                                style="flex: 1; padding: 12px 24px; background: #667eea; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 16px; transition: all 0.3s;"
-                                onmouseover="this.style.background='#5566d9'"
-                                onmouseout="this.style.background='#667eea'"
-                            >
-                                Créer le cours
-                            </button>
-                            <a
-                                href="{{ route('instructor.dashboard') }}"
-                                style="flex: 1; padding: 12px 24px; background: #ecf0f1; color: #666; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 16px; text-align: center; text-decoration: none; transition: all 0.3s;"
-                                onmouseover="this.style.background='#d5dbdb'"
-                                onmouseout="this.style.background='#ecf0f1'"
-                            >
-                                Annuler
-                            </a>
-                        </div>
-                    </form>
-                </div>
+            <div class="form-group" style="flex:1;">
+                <label for="statut">Statut <span style="color:#e74c3c;">*</span></label>
+                <select id="statut" name="statut"
+                        class="form-control @error('statut') is-invalid @enderror">
+                    <option value="">Sélectionner un statut</option>
+                    <option value="brouillon"             {{ old('statut') === 'brouillon'             ? 'selected' : '' }}>Brouillon</option>
+                    <option value="en_attente_validation" {{ old('statut') === 'en_attente_validation' ? 'selected' : '' }}>En attente de validation</option>
+                    <option value="publie"                {{ old('statut') === 'publie'                ? 'selected' : '' }}>Publié</option>
+                    <option value="archive"               {{ old('statut') === 'archive'               ? 'selected' : '' }}>Archivé</option>
+                </select>
+                @error('statut')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
         </div>
-    </div>
-    <!-- Course Form End -->
 
-</main>
-
-<style>
-    .page-banner {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 60px 0;
-        color: white;
-        text-align: center;
-    }
-
-    .page-banner__main-title {
-        font-size: 36px;
-        font-weight: 700;
-        margin: 0;
-        color: white;
-    }
-
-    .page-banner__description {
-        color: rgba(255,255,255,0.9);
-        margin-top: 10px;
-    }
-
-    .breadcrumb {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 20px 0;
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-    }
-
-    .breadcrumb-item {
-        font-size: 14px;
-    }
-
-    .breadcrumb-item a {
-        color: rgba(255,255,255,0.8);
-        text-decoration: none;
-    }
-
-    .breadcrumb-item.active {
-        color: white;
-    }
-
-    .breadcrumb-item:not(:last-child)::after {
-        content: '/';
-        margin-left: 10px;
-        color: rgba(255,255,255,0.6);
-    }
-
-    .form-control {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #667eea !important;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
-
-    .form-control.is-invalid {
-        border-color: #e74c3c;
-    }
-
-    .form-control.is-invalid:focus {
-        border-color: #e74c3c !important;
-        box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
-    }
-</style>
+        <div style="display:flex;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid #f0f0f0;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">
+                <i class="fas fa-plus-circle"></i> Créer le cours
+            </button>
+            <a href="{{ route('instructor.dashboard') }}" class="btn" style="flex:1;background:#ecf0f1;color:#555;justify-content:center;">
+                Annuler
+            </a>
+        </div>
+    </form>
+</div>
 @endsection

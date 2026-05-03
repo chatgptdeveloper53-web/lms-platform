@@ -35,6 +35,45 @@
     <!-- Style CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 
+    <!-- Fix for category and course sections visibility -->
+    <style>
+        .section-padding-02 {
+            display: block !important;
+            visibility: visible !important;
+            min-height: auto !important;
+        }
+
+        .row.g-6 {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            margin-left: -0.75rem !important;
+            margin-right: -0.75rem !important;
+            margin-top: calc(var(--bs-gutter-y) * -1) !important;
+            visibility: visible !important;
+        }
+
+        .row.g-6 > * {
+            flex-shrink: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-right: calc(var(--bs-gutter-x) / 2) !important;
+            padding-left: calc(var(--bs-gutter-x) / 2) !important;
+            margin-top: var(--bs-gutter-y) !important;
+            visibility: visible !important;
+            display: block !important;
+        }
+
+        .col-lg-3 {
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        .category-card {
+            display: block !important;
+            visibility: visible !important;
+        }
+    </style>
+
 </head>
 <body>
     <main class="main-wrapper">
@@ -131,7 +170,7 @@
             </div>
         </div>
         <!-- Slider Section Start -->
-        <div class="slider-section slider-section-02">
+        {{-- <div class="slider-section slider-section-02">
             <div class="slider-wrapper scene">
                 <div class="container">
                     <div class="row align-items-center gy-10">
@@ -182,7 +221,7 @@
                 <img class="slider-section__shape-04" data-depth="-0.6" src="{{ asset('assets/images/shape/edumall-shape-01.png') }}" alt="Forme" width="179" height="178">
 
             </div>
-        </div>
+        </div> --}}
         <!-- Slider Section End -->
 
         <!-- Top Categories Start -->

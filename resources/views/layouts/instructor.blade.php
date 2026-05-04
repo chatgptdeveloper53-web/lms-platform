@@ -25,7 +25,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="{{ request()->routeIs('instructor.courses.index') ? 'active' : '' }}">
+                        <a href="{{ route('instructor.courses.index') }}" class="{{ request()->routeIs('instructor.courses.index') ? 'active' : '' }}">
                             <i class="edumi edumi-open-book"></i>
                             <span class="text">Mes Cours</span>
                         </a>

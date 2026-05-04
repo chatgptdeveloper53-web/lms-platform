@@ -92,8 +92,9 @@
                                 <span>👁️ {{ $cours->nombre_vues ?? 0 }} vues</span>
                             </div>
 
-                            <div style="display:flex;gap:8px;margin-top:12px;">
+                            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
                                 <a href="{{ route('courses.show', $cours->id) }}" class="btn btn-primary btn-sm" style="flex:1;font-size:12px;padding:7px 10px;">Voir</a>
+                                <a href="{{ route('instructor.courses.content.index', $cours->id) }}" class="btn btn-sm" style="flex:1;font-size:12px;padding:7px 10px;background:#27ae60;color:#fff;">Contenu</a>
                                 <a href="{{ route('instructor.courses.edit', $cours->id) }}" class="btn btn-sm" style="flex:1;font-size:12px;padding:7px 10px;background:#95a5a6;color:#fff;">Éditer</a>
                             </div>
                         </div>

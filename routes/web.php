@@ -14,6 +14,7 @@ use App\Http\Controllers\InstructorCourseController;
 use App\Http\Controllers\CourseContentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InstructorContentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -59,11 +60,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Instructor Course Management
     Route::prefix('instructor/courses')->name('instructor.courses.')->group(function () {
+        Route::get('/', [InstructorCourseController::class, 'index'])->name('index');
         Route::get('/create', [InstructorCourseController::class, 'create'])->name('create');
         Route::post('/', [InstructorCourseController::class, 'store'])->name('store');
         Route::get('/{cours}/edit', [InstructorCourseController::class, 'edit'])->name('edit');
         Route::put('/{cours}', [InstructorCourseController::class, 'update'])->name('update');
         Route::delete('/{cours}', [InstructorCourseController::class, 'destroy'])->name('destroy');
+
+        // Course Content Management
+        Route::get('/{cours}/content', [InstructorContentController::class, 'index'])->name('content.index');
+        Route::post('/{cours}/sections', [InstructorContentController::class, 'storeSection'])->name('sections.store');
+        Route::put('/{cours}/sections/{section}', [InstructorContentController::class, 'updateSection'])->name('sections.update');
+        Route::delete('/{cours}/sections/{section}', [InstructorContentController::class, 'destroySection'])->name('sections.destroy');
+        Route::post('/{cours}/sections/{section}/contenus', [InstructorContentController::class, 'storeContenu'])->name('contenus.store');
+        Route::delete('/{cours}/contenus/{contenu}', [InstructorContentController::class, 'destroyContenu'])->name('contenus.destroy');
     });
 
     // Courses

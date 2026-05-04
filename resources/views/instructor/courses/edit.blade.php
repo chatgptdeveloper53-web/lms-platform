@@ -108,7 +108,11 @@
             <button type="submit" class="btn btn-primary" style="flex:1;">
                 <i class="fas fa-save"></i> Mettre à jour
             </button>
-            <a href="{{ route('instructor.dashboard') }}" class="btn" style="flex:1;background:#ecf0f1;color:#555;justify-content:center;">
+            <a href="{{ route('instructor.courses.content.index', $cours->id) }}"
+               class="btn" style="flex:1;background:#27ae60;color:#fff;justify-content:center;">
+                <i class="fas fa-layer-group"></i> Gérer le contenu
+            </a>
+            <a href="{{ route('instructor.dashboard') }}" class="btn" style="background:#ecf0f1;color:#555;">
                 Annuler
             </a>
         </div>
